@@ -6,8 +6,10 @@ import kotlin.math.pow
 
 class ProgressiveIntervalStrategy : AlgorithmStrategy {
 
-    override fun execute(topics: List<StudyTopic>): StudyTopic {
+    override fun execute(topics: List<StudyTopic>): List<StudyTopic> {
+        val today = LocalDate.now()
         return topics
+            .filter { it.lastReviewedAt != today }
             .map { topic ->
                 val lastReview = topic.lastReviewedAt ?: LocalDate.MIN
                 val interval = progressiveInterval(topic.reviewCount)
@@ -20,7 +22,6 @@ class ProgressiveIntervalStrategy : AlgorithmStrategy {
                     { it.reviewCount }
                 )
             )
-            .first()
     }
 
     private fun progressiveInterval(reviewCount: Int): Long {

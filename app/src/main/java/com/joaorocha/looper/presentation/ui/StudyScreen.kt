@@ -45,7 +45,8 @@ fun StudyScreen(viewModel: StudyViewModel) {
                 style = MaterialTheme.typography.titleMedium
             )
             
-            uiState.nextTopic?.let { topic ->
+            val nextTopic = uiState.upcomingTopics.firstOrNull()
+            if (nextTopic != null) {
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -62,20 +63,22 @@ fun StudyScreen(viewModel: StudyViewModel) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(text = topic.name, style = MaterialTheme.typography.headlineSmall)
-                            Text(text = "Revisões: ${topic.reviewCount}")
-                            Text(text = "Próxima: ${topic.nextReviewAt?.format(dateFormatter) ?: "Hoje"}")
+                            Text(text = nextTopic.name, style = MaterialTheme.typography.headlineSmall)
+                            Text(text = "Revisões: ${nextTopic.reviewCount}")
+                            Text(text = "Próxima: ${nextTopic.nextReviewAt?.format(dateFormatter) ?: "Hoje"}")
                         }
-                        IconButton(onClick = { viewModel.completeReview(topic) }) {
+                        IconButton(onClick = { viewModel.completeReview(nextTopic) }) {
                             Icon(Icons.Default.Check, contentDescription = "Concluir")
                         }
                     }
                 }
-            } ?: Text(
-                text = "Nenhum tópico para revisar agora.",
-                modifier = Modifier.padding(vertical = 16.dp),
-                style = MaterialTheme.typography.bodyLarge
-            )
+            } else {
+                Text(
+                    text = "Nenhum tópico para revisar agora.",
+                    modifier = Modifier.padding(vertical = 16.dp),
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
 

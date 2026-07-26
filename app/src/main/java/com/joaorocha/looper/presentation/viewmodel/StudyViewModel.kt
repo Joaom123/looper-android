@@ -32,11 +32,11 @@ class StudyViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
             repository.getAllTopics().collect { topics ->
-                val nextTopic = getNextStudyTopicUseCase(topics)
+                val upcomingTopics = getNextStudyTopicUseCase(topics)
                 _uiState.update { 
                     it.copy(
                         topics = topics,
-                        nextTopic = nextTopic,
+                        upcomingTopics = upcomingTopics,
                         isLoading = false
                     )
                 }

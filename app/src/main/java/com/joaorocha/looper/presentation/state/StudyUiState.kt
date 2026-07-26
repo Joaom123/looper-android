@@ -4,6 +4,6 @@ import com.joaorocha.looper.domain.entity.StudyTopic
 
 data class StudyUiState(
     val topics: List<StudyTopic> = emptyList(),
-    val nextTopic: StudyTopic? = null,
+    val upcomingTopics: List<StudyTopic> = emptyList(),
     val isLoading: Boolean = false
 )

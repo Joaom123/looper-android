@@ -7,10 +7,11 @@ class FixedIntervalStrategy(
     private val intervalInDays: Long = 3L
 ) : AlgorithmStrategy {
 
-    override fun execute(topics: List<StudyTopic>): StudyTopic {
+    override fun execute(topics: List<StudyTopic>): List<StudyTopic> {
         val today = LocalDate.now()
 
         return topics
+            .filter { it.lastReviewedAt != today }
             .map { topic ->
                 val lastReview = topic.lastReviewedAt ?: today
                 val nextReview = lastReview.plusDays(intervalInDays)
@@ -22,6 +23,5 @@ class FixedIntervalStrategy(
                     { it.reviewCount }
                 )
             )
-            .first()
     }
 }
