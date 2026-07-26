@@ -15,7 +15,7 @@ class StrategyTest {
         
         val result = strategy.execute(listOf(topic))
         
-        assertEquals(lastReview.plusDays(3), result.nextReviewAt)
+        assertEquals(lastReview.plusDays(3), result.first().nextReviewAt)
     }
 
     @Test
@@ -25,19 +25,19 @@ class StrategyTest {
         
         // Count 0 -> 1 day
         val t0 = StudyTopic(name = "T0", reviewCount = 0, lastReviewedAt = lastReview)
-        assertEquals(lastReview.plusDays(1), strategy.execute(listOf(t0)).nextReviewAt)
+        assertEquals(lastReview.plusDays(1), strategy.execute(listOf(t0)).first().nextReviewAt)
         
         // Count 1 -> 2 days
         val t1 = StudyTopic(name = "T1", reviewCount = 1, lastReviewedAt = lastReview)
-        assertEquals(lastReview.plusDays(2), strategy.execute(listOf(t1)).nextReviewAt)
+        assertEquals(lastReview.plusDays(2), strategy.execute(listOf(t1)).first().nextReviewAt)
         
         // Count 2 -> 4 days
         val t2 = StudyTopic(name = "T2", reviewCount = 2, lastReviewedAt = lastReview)
-        assertEquals(lastReview.plusDays(4), strategy.execute(listOf(t2)).nextReviewAt)
+        assertEquals(lastReview.plusDays(4), strategy.execute(listOf(t2)).first().nextReviewAt)
         
         // Count 3 -> 8 days
         val t3 = StudyTopic(name = "T3", reviewCount = 3, lastReviewedAt = lastReview)
-        assertEquals(lastReview.plusDays(8), strategy.execute(listOf(t3)).nextReviewAt)
+        assertEquals(lastReview.plusDays(8), strategy.execute(listOf(t3)).first().nextReviewAt)
     }
 
     @Test
@@ -50,6 +50,6 @@ class StrategyTest {
         
         val result = strategy.execute(listOf(t1, t2))
         
-        assertEquals(1L, result.id)
+        assertEquals(1L, result.first().id)
     }
 }
