@@ -11,7 +11,7 @@ class ProgressiveIntervalStrategy : AlgorithmStrategy {
         return topics
             .filter { it.lastReviewedAt != today }
             .map { topic ->
-                val lastReview = topic.lastReviewedAt ?: LocalDate.MIN
+                val lastReview = topic.lastReviewedAt ?: today
                 val interval = progressiveInterval(topic.reviewCount)
                 val nextReview = lastReview.plusDays(interval)
                 topic.copy(nextReviewAt = nextReview)
