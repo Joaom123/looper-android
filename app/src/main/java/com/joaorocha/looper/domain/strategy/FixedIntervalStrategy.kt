@@ -12,7 +12,7 @@ class FixedIntervalStrategy(
 
         return topics
             .map { topic ->
-                val lastReview = topic.lastReviewedAt ?: LocalDate.MIN
+                val lastReview = topic.lastReviewedAt ?: today
                 val nextReview = lastReview.plusDays(intervalInDays)
                 topic.copy(nextReviewAt = nextReview)
             }
