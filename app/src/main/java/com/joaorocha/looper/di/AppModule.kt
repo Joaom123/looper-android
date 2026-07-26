@@ -7,6 +7,7 @@ import com.joaorocha.looper.data.local.StudyTopicDao
 import com.joaorocha.looper.data.repository.StudyRepositoryImpl
 import com.joaorocha.looper.domain.repository.StudyRepository
 import com.joaorocha.looper.domain.strategy.AlgorithmStrategy
+import com.joaorocha.looper.domain.strategy.FixedIntervalStrategy
 import com.joaorocha.looper.domain.strategy.ProgressiveIntervalStrategy
 import dagger.Module
 import dagger.Provides
@@ -43,7 +44,7 @@ object AppModule {
     @Provides
     @Singleton
     fun provideAlgorithmStrategy(): AlgorithmStrategy {
-        // Here you can choose between FixedIntervalStrategy or ProgressiveIntervalStrategy
-        return ProgressiveIntervalStrategy()
+        return FixedIntervalStrategy()
+        //return ProgressiveIntervalStrategy()
     }
 }
