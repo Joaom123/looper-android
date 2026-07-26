@@ -9,7 +9,8 @@ class Converters {
 
     @TypeConverter
     fun fromString(value: String?): LocalDate? {
-        return value?.let { LocalDate.parse(it, formatter) }
+        if (value.isNullOrBlank()) return null
+        return value.let { LocalDate.parse(it, formatter) }
     }
 
     @TypeConverter
