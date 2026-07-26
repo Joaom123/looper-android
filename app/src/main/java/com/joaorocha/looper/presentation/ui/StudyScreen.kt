@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.joaorocha.looper.domain.entity.StudyTopic
 import com.joaorocha.looper.presentation.viewmodel.StudyViewModel
+import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -21,6 +22,7 @@ fun StudyScreen(viewModel: StudyViewModel) {
     val uiState by viewModel.uiState.collectAsState()
     var showAddDialog by remember { mutableStateOf(false) }
     var newTopicName by remember { mutableStateOf("") }
+    val dateFormatter = remember { DateTimeFormatter.ofPattern("dd/MM/yyyy") }
 
     Scaffold(
         topBar = {
@@ -62,7 +64,7 @@ fun StudyScreen(viewModel: StudyViewModel) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(text = topic.name, style = MaterialTheme.typography.headlineSmall)
                             Text(text = "Revisões: ${topic.reviewCount}")
-                            Text(text = "Próxima: ${topic.nextReviewAt ?: "Hoje"}")
+                            Text(text = "Próxima: ${topic.nextReviewAt?.format(dateFormatter) ?: "Hoje"}")
                         }
                         IconButton(onClick = { viewModel.completeReview(topic) }) {
                             Icon(Icons.Default.Check, contentDescription = "Concluir")
