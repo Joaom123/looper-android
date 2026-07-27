@@ -64,8 +64,6 @@ fun StudyScreen(viewModel: StudyViewModel) {
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(text = nextTopic.name, style = MaterialTheme.typography.headlineSmall)
-                            Text(text = "Revisões: ${nextTopic.reviewCount}")
-                            Text(text = "Próxima: ${nextTopic.nextReviewAt?.format(dateFormatter) ?: "Hoje"}")
                         }
                         IconButton(onClick = { viewModel.completeReview(nextTopic) }) {
                             Icon(Icons.Default.Check, contentDescription = "Concluir")
@@ -91,7 +89,13 @@ fun StudyScreen(viewModel: StudyViewModel) {
                 items(uiState.topics) { topic ->
                     ListItem(
                         headlineContent = { Text(topic.name) },
-                        supportingContent = { Text("Revisões: ${topic.reviewCount}") },
+                        supportingContent = {
+                            Column {
+                                Text("Revisões: ${topic.reviewCount}")
+                                Text("Última Revisão: ${topic.lastReviewedAt?.format(dateFormatter) ?: "Nunca"}")
+                                Text("Próxima Revisão: ${topic.nextReviewAt?.format(dateFormatter) ?: "Hoje"}")
+                            }
+                        },
                         trailingContent = {
                             IconButton(onClick = { viewModel.deleteTopic(topic) }) {
                                 Icon(Icons.Default.Delete, contentDescription = "Excluir")
